@@ -1,0 +1,466 @@
+/* ... existing styles ... */
+.container {
+    display: flex;
+    flex-direction: column;
+    /* Changed to column to stack stats and list */
+    height: 100%;
+    gap: 1.5rem;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Stats Section */
+.statsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    flex-shrink: 0;
+    /* Prevent shrinking */
+}
+
+.statCard {
+    background-color: var(--dash-card-bg);
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    box-shadow: var(--dash-card-shadow);
+    border: 1px solid var(--dash-table-border);
+    transition: background-color 0.3s;
+}
+
+.statTitle {
+    font-size: 0.875rem;
+    color: var(--dash-nav-text);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.statValue {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--dash-text);
+}
+
+/* List View */
+.listSection {
+    flex: 1;
+    /* Take remaining height */
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    overflow: hidden;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    display: none;
+    /* Hide old title as we have stats now/header title */
+}
+
+/* ... rest of existing styles ... */
+.title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--dash-text);
+    margin: 0;
+}
+
+.controls {
+    display: flex;
+    gap: 1rem;
+    background: var(--dash-card-bg);
+    padding: 1rem;
+    border-radius: 0.75rem;
+    box-shadow: var(--dash-card-shadow);
+    border: 1px solid var(--dash-sidebar-border);
+}
+
+.searchWrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 1rem;
+    background: var(--dash-bg);
+    border: 1px solid var(--dash-table-border);
+    border-radius: 0.5rem;
+}
+
+.searchInput {
+    border: none;
+    background: transparent;
+    width: 100%;
+    color: var(--dash-text);
+    font-size: 0.875rem;
+    outline: none;
+}
+
+.tableContainer {
+    flex: 1;
+    background: var(--dash-card-bg);
+    border-radius: 0.75rem;
+    box-shadow: var(--dash-card-shadow);
+    border: 1px solid var(--dash-table-border);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.tableWrapper {
+    overflow: auto;
+    flex: 1;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+.table th {
+    background: var(--dash-bg);
+    color: var(--dash-nav-text);
+    text-align: left;
+    padding: 1rem;
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    z-index: 10;
+}
+
+.table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--dash-table-border);
+    color: var(--dash-text);
+}
+
+.table tr:last-child td {
+    border-bottom: none;
+}
+
+.actionBtn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--dash-nav-text);
+    padding: 0.25rem;
+    border-radius: 0.25rem;
+    transition: all 0.2s;
+}
+
+.actionBtn:hover {
+    background: var(--dash-nav-hover);
+    color: #2563eb;
+}
+
+.delete:hover {
+    color: #ef4444;
+}
+
+/* Side Panel / Form */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 40;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.formPanel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 500px;
+    background: var(--dash-card-bg);
+    box-shadow: -4px 0 15px rgba(0, 0, 0, 0.1);
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid var(--dash-sidebar-border);
+}
+
+.formPanel.open {
+    transform: translateX(0);
+}
+
+.panelHeader {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--dash-table-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.panelTitle {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--dash-text);
+}
+
+.closeBtn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--dash-nav-text);
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s;
+}
+
+.closeBtn:hover {
+    background: var(--dash-nav-hover);
+    color: var(--dash-text);
+}
+
+.formContent {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.formSection {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.sectionHeader {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--dash-text);
+    font-weight: 600;
+    font-size: 1rem;
+    border-bottom: 1px solid var(--dash-table-border);
+    padding-bottom: 0.5rem;
+}
+
+.formGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.fullWidth {
+    grid-column: 1 / -1;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--dash-nav-text);
+}
+
+.input {
+    padding: 0.625rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--dash-table-border);
+    background: var(--dash-bg);
+    color: var(--dash-text);
+    font-size: 0.875rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
+
+.panelFooter {
+    padding: 1.5rem;
+    border-top: 1px solid var(--dash-table-border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    background: var(--dash-card-bg);
+}
+
+.cancelBtn {
+    padding: 0.625rem 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--dash-table-border);
+    background: transparent;
+    color: var(--dash-text);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.cancelBtn:hover {
+    background: var(--dash-bg);
+}
+
+@media (max-width: 768px) {
+    .formPanel {
+        width: 100%;
+    }
+
+    .controls {
+        flex-direction: column;
+    }
+
+    .formGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .statsGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Account Panel Styles */
+.balanceCard {
+    background: var(--dash-bg);
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--dash-table-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.balanceInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.balanceLabel {
+    font-size: 0.875rem;
+    color: var(--dash-nav-text);
+    font-weight: 500;
+}
+
+.balanceValue {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--dash-text);
+}
+
+.positive {
+    color: #10b981;
+}
+
+.negative {
+    color: #ef4444;
+}
+
+.neutral {
+    color: var(--dash-nav-text);
+}
+
+.transactionList {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.transactionItem {
+    background: var(--dash-bg);
+    border: 1px solid var(--dash-table-border);
+    padding: 1rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.transactionItem:hover {
+    border-color: #2563eb;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.transactionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.tType {
+    font-weight: 600;
+    font-size: 0.935rem;
+    color: var(--dash-text);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.tDate {
+    font-size: 0.75rem;
+    color: var(--dash-nav-text);
+    margin-top: 0.25rem;
+}
+
+.tAmount {
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.transactionDetails {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--dash-table-border);
+    animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.detailTitle {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--dash-nav-text);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+.detailRow {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--dash-text);
+}
+
+.detailRow:last-child {
+    margin-bottom: 0;
+}

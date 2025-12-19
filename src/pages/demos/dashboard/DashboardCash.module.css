@@ -1,0 +1,224 @@
+.container {
+    padding-bottom: 2rem;
+}
+
+.header {
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--dash-text);
+}
+
+.actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.actionBtn {
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    border: 1px solid var(--dash-table-border);
+    background: var(--dash-header-bg);
+    color: var(--dash-text);
+    transition: all 0.2s;
+}
+
+.actionBtn:hover {
+    background: var(--dash-nav-hover);
+}
+
+.actionBtn.primary {
+    background: var(--dash-nav-active-bg);
+    color: var(--dash-nav-active-text);
+    border-color: var(--dash-nav-active-bg);
+}
+
+.actionBtn.primary:hover {
+    filter: brightness(0.95);
+}
+
+:global(.dark) .actionBtn.primary:hover {
+    filter: brightness(1.1);
+}
+
+/* Summary Cards Grid */
+.cardsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.card {
+    background: var(--dash-card-bg);
+    padding: 1.5rem;
+    border-radius: 1rem;
+    border: 1px solid var(--dash-table-border);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.cardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.cardIcon {
+    width: 40px;
+    height: 40px;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cardIcon.cash {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.cardIcon.bank {
+    background: #fce7f3;
+    color: #db2777;
+}
+
+.cardIcon.check {
+    background: #fef9c3;
+    color: #ca8a04;
+}
+
+.cardIcon.total {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+:global(.dark) .cardIcon.cash {
+    background: rgba(37, 99, 235, 0.2);
+}
+
+:global(.dark) .cardIcon.bank {
+    background: rgba(219, 39, 119, 0.2);
+}
+
+:global(.dark) .cardIcon.check {
+    background: rgba(202, 138, 4, 0.2);
+}
+
+:global(.dark) .cardIcon.total {
+    background: rgba(22, 163, 74, 0.2);
+}
+
+.cardLabel {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--dash-nav-text);
+}
+
+.cardValue {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--dash-text);
+}
+
+.cardSubtext {
+    font-size: 0.75rem;
+    color: var(--dash-nav-text);
+    margin-top: 0.5rem;
+}
+
+/* Movements Table */
+.movementsSection {
+    background: var(--dash-card-bg);
+    border-radius: 1rem;
+    border: 1px solid var(--dash-table-border);
+    overflow: hidden;
+}
+
+.sectionHeader {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--dash-table-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sectionTitle {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--dash-text);
+}
+
+.tableContainer {
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table th {
+    text-align: left;
+    padding: 1rem 1.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--dash-nav-text);
+    background: var(--dash-bg);
+    border-bottom: 1px solid var(--dash-table-border);
+}
+
+.table td {
+    padding: 1rem 1.5rem;
+    font-size: 0.875rem;
+    color: var(--dash-text);
+    border-bottom: 1px solid var(--dash-table-border);
+}
+
+.table tr:last-child td {
+    border-bottom: none;
+}
+
+.amount {
+    font-family: 'Monaco', 'Consolas', monospace;
+    font-weight: 600;
+}
+
+.amount.income {
+    color: #16a34a;
+}
+
+.amount.expense {
+    color: #dc2626;
+}
+
+.statusBadge {
+    display: inline-flex;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.statusCompleted {
+    background: rgba(22, 163, 74, 0.1);
+    color: #16a34a;
+}
+
+.statusPending {
+    background: rgba(202, 138, 4, 0.1);
+    color: #ca8a04;
+}

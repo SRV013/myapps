@@ -1,0 +1,150 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding-bottom: 2rem;
+}
+
+.header {
+    margin-bottom: 1rem;
+}
+
+.title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--dash-text);
+    margin: 0;
+}
+
+.subtitle {
+    color: var(--dash-nav-text);
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+/* KPI Grid */
+.kpiGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+}
+
+.kpiCard {
+    background-color: var(--dash-card-bg);
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    box-shadow: var(--dash-card-shadow);
+    border: 1px solid var(--dash-table-border);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.kpiCard:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.kpiHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.kpiLabel {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--dash-nav-text);
+}
+
+.kpiIcon {
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    background-color: var(--dash-bg);
+    color: var(--dash-text);
+}
+
+.kpiValue {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--dash-text);
+    margin-bottom: 0.5rem;
+}
+
+.kpiTrend {
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.trendUp {
+    color: #10b981;
+}
+
+.trendDown {
+    color: #ef4444;
+}
+
+/* Detailed Sections */
+.sectionsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 1.5rem;
+}
+
+.sectionCard {
+    background-color: var(--dash-card-bg);
+    border-radius: 0.75rem;
+    box-shadow: var(--dash-card-shadow);
+    border: 1px solid var(--dash-table-border);
+    overflow: hidden;
+}
+
+.cardHeader {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--dash-table-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cardTitle {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--dash-text);
+    margin: 0;
+}
+
+.cardContent {
+    padding: 1.5rem;
+}
+
+/* Progress-like bars for visual stats */
+.statRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.statBarContainer {
+    height: 8px;
+    background-color: var(--dash-bg);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+}
+
+.statBar {
+    height: 100%;
+    border-radius: 4px;
+}
+
+@media (max-width: 768px) {
+    .sectionsGrid {
+        grid-template-columns: 1fr;
+    }
+}
